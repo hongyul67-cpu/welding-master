@@ -1,0 +1,102 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>이음과 자세를 도면에서 읽기 · 용접</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model caption{text-align:left;font-weight:700;padding:.2rem 0}.model svg{display:block;margin:auto;width:100%;max-width:640px;height:auto}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+@page{size:A4 portrait;margin:11mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:8.8pt;line-height:1.28;margin:1mm 0;padding:1.2mm 2.5mm}.model svg{width:130mm}.model table{font-size:8.4pt}.model td,.model th{padding:.3mm 1.2mm}.task-row{margin:1.2mm 0}.task-row p{font-size:9.4pt;margin:0;line-height:1.3}.task-row b{font-size:10.4pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}</style></head>
+<body><main><header><a href="index.html">용접 마스터 홈</a><p>용접 · 집중 수업 1~2차시 · 학기 편성 1~6주</p><h1>이음과 자세를 도면에서 읽기</h1><p>도면에서 부재가 만나는 곳을 찾아 이음의 종류(맞대기·겹치기·T)와 용접의 종류(필릿·홈)를 단면으로 구별하고, 용접 기호가 가리키는 쪽과 작업 자세(F·H·V·O)를 그림의 기준 방향에 맞춰 읽으세요.</p><p class="screen">기존 홈의 「배우기」 용접 자세 네 가지 카드와 영상, 용접기호 마스터의 「화살표 쪽·반대쪽」을 함께 쓰세요. 학습지의 브래킷은 수업용 가상 부품입니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>1주 · 1차시</small><h3>부재가 만나는 곳이 이음이다</h3><p>용접 구조물은 판이나 형강 같은 <b>부재</b>를 붙여 만듭니다. 두 부재가 닿는 곳이 <b>이음</b>이고, 용접은 이음에만 합니다. 도면에서는 두 부재의 외형선이 맞닿거나 겹치는 곳을 찾습니다.</p><p>시범: 사다리 그림에서 세로대와 가로대가 닿는 끝마다 두 부재를 서로 다른 색으로 칠하면, 가로대 하나에 이음이 두 곳(양 끝) 있음을 셀 수 있습니다.</p><p><b>한 부재가 다른 부재에 두 면으로 닿으면 이음은 몇 곳일까요?</b></p></article>
+<article class="slide" hidden><small>2주 · 1차시</small><h3>맞대기·겹치기·T 이음은 단면으로 구별한다</h3><p><b>맞대기 이음</b>은 두 판의 끝면을 같은 평면에서 마주 대고, <b>겹치기 이음</b>은 한 판을 다른 판 위에 포개며, <b>T 이음</b>은 한 판을 다른 판 면에 직각으로 세웁니다. 위에서 본 외관은 모두 「두 판이 붙은 선」으로 비슷해 보일 수 있으므로 <b>잘라 본 단면</b>을 그려 구별합니다.</p><p>단면에서 판의 두께 선이 한 줄로 이어지면 맞대기, 두 겹으로 포개지면 겹치기, ㅗ자처럼 세워지면 T 이음입니다.</p><p><b>위에서 보면 선 하나인데 단면이 두 겹이라면 어떤 이음일까요?</b></p></article>
+<article class="slide" hidden><small>3주 · 1차시</small><h3>필릿 용접과 홈 용접 — 어느 면이 맞닿는가</h3><p><b>필릿 용접</b>은 거의 직각으로 만나는 두 면의 구석에 삼각형 단면의 비드를 붙입니다. T 이음과 겹치기 이음에 주로 씁니다. <b>홈 용접</b>은 맞대기 이음의 끝면을 V형 등으로 깎아 만든 홈 안을 채웁니다.</p><p>판독할 때는 「어느 부재의 어느 면과 어느 부재의 어느 면이 비드로 이어지는가」를 씁니다. 예: 세운 판의 옆면과 밑판의 윗면 → 필릿, 두 판의 끝면끼리 → 홈.</p><p><b>겹치기 이음의 필릿 비드는 위 판의 어느 면과 아래 판의 어느 면을 잇나요?</b></p></article>
+<article class="slide" hidden><small>4주 · 1차시</small><h3>용접 자세는 중력 방향으로 정한다</h3><p>아래보기(F)는 모재가 수평이고 위에서 내려다보며, 수평(H)은 수직면에서 용접선이 옆으로, 수직(V)은 수직면에서 용접선이 위아래로 가며, 위보기(O)는 모재 아래에서 올려다보며 합니다. 기준은 <b>종이의 위아래가 아니라 실제 중력 방향</b>입니다.</p><p>시범: 세워 둔 원기둥 둘레를 한 바퀴 도는 용접선은 수직면 위에서 옆으로 가므로 수평(H)입니다. 같은 기둥을 눕혀 놓으면 자세가 바뀝니다.</p><p><b>평면도(위에서 본 그림)에 세로로 그려진 용접선은 실제로도 위아래로 갈까요?</b></p></article>
+<article class="slide" hidden><small>5주 · 2차시</small><h3>기호가 실선 쪽인가, 파선 쪽인가</h3><p>용접 기호는 화살표·기준선(실선)·동일선(파선)으로 이루어집니다. 기본 기호가 <b>실선에 붙으면 화살표가 닿은 쪽(화살표 쪽)</b>, <b>파선에 붙으면 이음의 반대쪽</b>을 용접합니다. 삼각형(◺)은 필릿, V는 V형 홈 용접입니다.</p><p>시범: 다른 도면의 L자 모서리 이음에 화살표가 바깥 구석을 가리키고 ◺가 파선에 붙어 있다면, 용접할 곳은 바깥이 아니라 안쪽 구석입니다. 앞뒤를 바꿔 읽기 쉬운 곳이 바로 여기입니다.</p><p><b>실선과 파선 양쪽에 모두 ◺가 있으면 어디를 용접할까요?</b></p></article>
+<article class="slide" hidden><small>6주 · 2차시</small><h3>정면과 단면을 맞춰 표시도를 완성한다</h3><p>이음 형태 표시도는 「이음 위치 · 부재 이름 · 이음 종류 · 용접 종류 · 기호가 가리키는 쪽 · 자세」를 한 줄씩 적은 표입니다. 정면도의 기호와 단면의 비드 모양이 서로 맞는지 대조하고, 빠진 이음이나 잘못 읽은 쪽을 보완합니다.</p><p>보완할 때는 근거가 된 그림 요소(기호의 실선·파선, 비드 위치, 부재 외형선)를 함께 적습니다.</p><p><b>기호 하나가 두 곳을 지시할 수 있다면, 표시도에는 몇 줄로 적어야 할까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>학습지와 다른 부품으로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" data-correct="1" data-explanation="상자의 네 옆판은 이웃 옆판과 한 번씩, 바닥판과 한 번씩 닿습니다. 옆판끼리 4곳, 옆판과 바닥 4곳으로 8곳입니다."><small>1주 · 이음 찾기</small><p><b>뚜껑 없는 네모 상자(바닥판 1장, 옆판 4장)의 이음은 모두 몇 곳인가?</b></p><button type="button">5곳</button><button type="button">8곳</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="두 판의 끝면이 같은 평면에서 마주 대어 두께 선이 한 줄로 이어지므로 맞대기 이음입니다."><small>2주 · 단면 구별</small><p><b>단면에서 두 판의 두께 선이 한 줄로 이어지고 사이에 V 모양 비드가 있다. 이음은?</b></p><button type="button">맞대기 이음</button><button type="button">겹치기 이음</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="세운 판과 눕힌 판이 직각으로 만나는 구석을 채우는 삼각형 비드이므로 필릿 용접입니다."><small>3주 · 용접 종류</small><p><b>ㄴ자로 만난 두 판의 안쪽 구석에 삼각형 단면 비드가 있다. 용접 종류는?</b></p><button type="button">홈 용접</button><button type="button">필릿 용접</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="모재가 머리 위에서 수평이고 아래에서 올려다보며 하므로 위보기(O)입니다."><small>4주 · 자세</small><p><b>천장에 매단 덕트 밑면의 이음을 아래에서 용접한다. 자세는?</b></p><button type="button">위보기(O)</button><button type="button">아래보기(F)</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="기호가 파선에 붙어 있으므로 화살표가 닿은 쪽이 아니라 이음의 반대쪽을 용접합니다."><small>5주 · 기호 쪽</small><p><b>화살표는 판의 앞쪽 구석을 가리키고 ◺는 파선에 붙어 있다. 용접할 곳은?</b></p><button type="button">화살표가 닿은 앞쪽 구석</button><button type="button">이음의 반대쪽(뒤쪽) 구석</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="기호 하나가 화살표 쪽과 반대쪽 두 곳을 지시하면 용접할 곳이 두 곳이므로 표시도에도 두 줄로 나눠 적어야 빠뜨리지 않습니다."><small>6주 · 표시도</small><p><b>실선과 파선 양쪽에 ◺가 있는 기호 하나를 표시도에 옮길 때 알맞은 것은?</b></p><button type="button">한 줄에 「필릿」만 적는다</button><button type="button">화살표 쪽과 반대쪽을 두 줄로 나눠 적는다</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>이음 형태 표시도 학습지</h2><p class="paper">용접 1~2차시 · 1~6주　반 ______　번호 ______　이름 ____________</p><div class="model"><p><b>가 · 공구 받침 브래킷 정면도</b> (부재 ㉮~㉱, 비드는 회색, 기호의 동일선은 파선)</p>
+<svg viewBox="0 30 480 166" role="img" aria-labelledby="btitle bdesc"><title id="btitle">공구 받침 브래킷 정면도와 용접 기호</title><desc id="bdesc">밑판 ㉮ 위 가운데에 세움판 ㉯가 직각으로 서 있고 양쪽 아래 구석에 삼각형 비드가 있다. 밑판 왼쪽 위에는 고리판 ㉰가 포개져 있고 그 오른쪽 끝 구석에 삼각형 비드가 있다. 밑판 오른쪽 끝면과 연장판 ㉱의 끝면 사이에 V 모양 비드가 있다. 기호 ①은 화살표가 세움판 오른쪽 구석을 가리키며 실선 위와 파선 아래에 각각 삼각형이 있다. 기호 ②는 화살표가 밑판과 연장판 사이 윗면을 가리키며 실선 위에 V가 있다. 기호 ③은 화살표가 고리판 오른쪽 끝 비드를 가리키며 실선 위에 삼각형이 있다.</desc>
+<g fill="#eef2f3" stroke="#1d4350" stroke-width="1.6"><path d="M60 150H354L361 164V166H60Z"/><path d="M370 150H462V166H363V164Z"/><rect x="200" y="40" width="16" height="110"/><rect x="90" y="140" width="60" height="10"/></g>
+<g fill="#8f9ea3" stroke="#1d4350" stroke-width="0.8"><path d="M354 150L370 150L363 164H361Z"/><path d="M352 150Q362 144 372 150Z"/><path d="M200 150H189L200 139Z"/><path d="M216 150H227L216 139Z"/><path d="M150 150H159L150 141Z"/></g>
+<g fill="none" stroke="#1d4350" stroke-width="1"><path d="M262 92L226 141M262 92H330M400 110L366 145M400 110H462M120 104L154 141M52 104H120"/></g>
+<g fill="none" stroke="#1d4350" stroke-width="1" stroke-dasharray="4 3"><path d="M262 98H330M400 116H462M52 110H120"/></g>
+<g fill="#1d4350"><path d="M224 145L226 137L231 141Z"/><path d="M364 148L365 140L370 144Z"/><path d="M156 144L150 139L156 137Z"/></g>
+<g fill="none" stroke="#1d4350" stroke-width="1.4"><path d="M286 92V82L296 92Z"/><path d="M286 98V108L296 98Z"/><path d="M420 110L414 100M420 110L426 100"/><path d="M80 104V94L90 104Z"/></g>
+<g fill="#153546" font-size="12"><text x="70" y="184">㉮ 밑판</text><text x="222" y="58">㉯ 세움판</text><text x="38" y="138">㉰ 고리판</text><text x="408" y="184">㉱ 연장판</text></g>
+<g fill="#9a3b10" font-size="12" font-weight="700"><text x="336" y="98">①</text><text x="466" y="116">②</text><text x="36" y="110">③</text></g></svg>
+<table><caption>나 · 작업 배치 기록(시연 사진 설명)</caption><thead><tr><th>장면</th><th>부재와 작업 위치</th></tr></thead><tbody><tr><td>ⓐ</td><td>작업대 위에 눕힌 두 판의 맞대기를 위에서 용접. 배치도는 평면도라 용접선이 종이의 위아래로 그려져 있다.</td></tr><tr><td>ⓑ</td><td>벽에 세워 고정한 두 판. 용접선이 바닥과 나란하게 옆으로 간다.</td></tr><tr><td>ⓒ</td><td>벽에 세워 고정한 두 판. 용접선이 바닥에서 천장 쪽으로 간다.</td></tr><tr><td>ⓓ</td><td>머리 위 선반 밑면의 이음을 아래에서 올려다보며 용접.</td></tr></tbody></table>
+<p><b>다 · 신입 작업자의 이음 표시도 초안</b>　「① 세움판 오른쪽 구석 필릿, T 이음 / ② 밑판·연장판 맞대기, V형 홈 용접 — 끝.」</p></div>
+<div class="task-row"><b>1주 · 이음 위치 표시도</b><p>가에서 두 부재가 만나는 곳을 모두 찾아, 곳마다 만나는 두 부재(㉮~㉱)와 닿는 면을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>2주 · 이음 단면 대조표</b><p>찾은 이음을 맞대기·겹치기·T 이음으로 나누고, 단면에서 판의 두께 선이 어떻게 놓이는지로 근거를 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>3주 · 접합 면 판독 메모</b><p>비드마다 필릿 용접인지 홈 용접인지 쓰고, 어느 부재의 어느 면과 어느 부재의 어느 면을 잇는지 설명하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>4주 · 자세 판독 카드</b><p>나의 ⓐ~ⓓ에 알맞은 용접 자세(F·H·V·O)를 쓰고, 종이의 위아래와 중력 방향이 다른 장면의 근거를 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>5주 · 기호·이음 대응도</b><p>기호 ①~③의 기본 기호와 실선·파선 위치를 읽어 각각 용접할 곳을 이음과 짝지으세요. 앞뒤를 바꿔 읽기 쉬운 기호도 짚으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>6주 · 이음 형태 표시도</b><p>다의 초안에서 빠진 이음과 지시 위치를 근거(기호의 실선·파선, 비드 위치)와 함께 보완해 완성된 표시도를 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 이음 형태 표시도</h2><a href="#worksheet">브래킷 정면도·작업 배치·초안 다시 보기</a><form id="answer" data-tool="jointread" data-task="용접 1~2차시 · 이음과 자세를 도면에서 읽기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>1주 · 이음 위치 표시도<textarea name="part1" placeholder="두 부재가 만나는 곳마다 부재 이름과 닿는 면을 쓰세요." maxlength="700" required></textarea></label>
+<label>2주 · 이음 단면 대조표<textarea name="part2" placeholder="맞대기·겹치기·T 이음으로 나누고 단면의 두께 선 모양을 근거로 쓰세요." maxlength="700" required></textarea></label>
+<label>3주 · 접합 면 판독 메모<textarea name="part3" placeholder="비드마다 필릿·홈 용접과 잇는 두 면을 쓰세요." maxlength="700" required></textarea></label>
+<label>4주 · 자세 판독 카드<textarea name="part4" placeholder="ⓐ~ⓓ의 자세와, 종이 방향과 중력 방향이 다른 장면의 근거를 쓰세요." maxlength="700" required></textarea></label>
+<label>5주 · 기호·이음 대응도<textarea name="part5" placeholder="기호 ①~③이 지시하는 용접할 곳과, 앞뒤를 바꿔 읽기 쉬운 기호를 쓰세요." maxlength="700" required></textarea></label>
+<label>6주 · 이음 형태 표시도<textarea name="part6" placeholder="초안에서 빠진 것을 근거와 함께 보완한 완성 표시도를 쓰세요." maxlength="900" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← 용접 마스터 홈(배우기·자세 영상)</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
