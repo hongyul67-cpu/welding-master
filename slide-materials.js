@@ -1,0 +1,23 @@
+(function(){
+ const faces={"2": "<svg viewBox=\"0 0 560 128\" role=\"img\" aria-label=\"리벳 머리와 겹친 두 판　 /　 맞댄 두 판과 접합부\" style=\"display:block;width:100%;max-width:620px;margin:auto;background:#fff;border-radius:8px\"><g fill=\"#d6e7ed\" stroke=\"#254761\" stroke-width=\"2.6\" stroke-linejoin=\"round\"><path d=\"M14 35h159v20H14zM93 55h159v20H93z\"/><path d=\"M111 35q20-32 40 0h-13v40h13q-20 28-40 0h13V35z\" fill=\"#267e85\"/><path d=\"M316 42h91l18 25H316zM544 42h-90l-19 25h109z\"/><path d=\"M407 42q23-17 47 0l-19 25h-10z\" fill=\"#f2a849\"/></g><text x=\"280\" y=\"116\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#113747\">리벳 머리와 겹친 두 판　 /　 맞댄 두 판과 접합부</text></svg>", "9": "<svg viewBox=\"0 0 560 128\" role=\"img\" aria-label=\"용접봉 표시를 읽고 적용 자세 비교하기\" style=\"display:block;width:100%;max-width:620px;margin:auto;background:#fff;border-radius:8px\"><g fill=\"#d6e7ed\" stroke=\"#254761\" stroke-width=\"2.6\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"21\" width=\"168\" height=\"58\" rx=\"8\" fill=\"#e4f6ed\"/><text x=\"94\" y=\"57\" stroke=\"none\" fill=\"#17384d\" text-anchor=\"middle\" font-size=\"18\">E4301</text><rect x=\"192\" y=\"21\" width=\"168\" height=\"58\" rx=\"8\" fill=\"#def1fc\"/><text x=\"276\" y=\"57\" stroke=\"none\" fill=\"#17384d\" text-anchor=\"middle\" font-size=\"18\">E4303</text><rect x=\"374\" y=\"21\" width=\"168\" height=\"58\" rx=\"8\" fill=\"#ffecc7\"/><text x=\"458\" y=\"57\" stroke=\"none\" fill=\"#17384d\" text-anchor=\"middle\" font-size=\"18\">E4311</text></g><text x=\"280\" y=\"116\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#113747\">용접봉 표시를 읽고 적용 자세 비교하기</text></svg>", "24": "<svg viewBox=\"0 0 560 128\" role=\"img\" aria-label=\"가스 선택 조건을 묶어 설명하기\" style=\"display:block;width:100%;max-width:620px;margin:auto;background:#fff;border-radius:8px\"><g fill=\"#d6e7ed\" stroke=\"#254761\" stroke-width=\"2.6\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"21\" width=\"168\" height=\"58\" rx=\"8\" fill=\"#e4f6ed\"/><text x=\"94\" y=\"57\" stroke=\"none\" fill=\"#17384d\" text-anchor=\"middle\" font-size=\"18\">발열량</text><rect x=\"192\" y=\"21\" width=\"168\" height=\"58\" rx=\"8\" fill=\"#def1fc\"/><text x=\"276\" y=\"57\" stroke=\"none\" fill=\"#17384d\" text-anchor=\"middle\" font-size=\"18\">연소 상태</text><rect x=\"374\" y=\"21\" width=\"168\" height=\"58\" rx=\"8\" fill=\"#ffecc7\"/><text x=\"458\" y=\"57\" stroke=\"none\" fill=\"#17384d\" text-anchor=\"middle\" font-size=\"18\">비용과 공급</text></g><text x=\"280\" y=\"116\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#113747\">가스 선택 조건을 묶어 설명하기</text></svg>", "27": "<svg viewBox=\"0 0 560 128\" role=\"img\" aria-label=\"공간과 주변 물건을 살펴보세요\" style=\"display:block;width:100%;max-width:620px;margin:auto;background:#fff;border-radius:8px\"><g fill=\"#d6e7ed\" stroke=\"#254761\" stroke-width=\"2.6\" stroke-linejoin=\"round\"><path d=\"M20 90V9h515v81H20z\" fill=\"#eef5fa\"/><path d=\"M95 81h98M106 81v-9h70v9M381 33h97v48h-97z\"/><path d=\"M134 69q-30-20 5-31t-12-19M166 69q28-21-1-32t8-18M201 69q-18-15 2-28\" fill=\"none\" stroke=\"#647a80\"/><path d=\"M240 60l23-10m-13 20h23m-30-24l14-15\" stroke=\"#c36313\"/></g><text x=\"280\" y=\"116\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#113747\">공간과 주변 물건을 살펴보세요</text></svg>"};
+ const names=["이음 위치 표시도", "이음 단면 대조표", "접합 면 판독 메모", "자세 판독 카드", "기호·이음 대응도", "이음 형태 표시도 완성하기", "작업 요구 확인표", "공법 특징표", "환경 조건 비교 메모", "공법 후보 선정표", "시연 관찰 기록", "공법·재료 비교표 완성하기", "시편 외관 표시도", "결함 비교 메모", "추가 관찰 요청표", "관찰과 검사 의뢰표", "검사 기록과 추가 확인 항목"];
+ const weeks=[1,2,6,3,8,7,8,8,8,8,4,4,4,4,9,13,7,11,11,11,11,11,11,10,11,11,11,11];
+ const expand={1:[2,5,6],4:[2,5],5:[7,9,10,12],16:[14,15,16,17],18:[7,10,12]};
+ const paths=['joint-read','process-compare','specimen-read'];
+ window.LESSON.forEach((s,i)=>{
+   const n=i+1,w=weeks[i],g=w<=6?0:w<=12?1:2;
+   s.materialId='weld-'+n;
+   if(faces[n])s.svg=faces[n];
+   const pad=v=>String(v).padStart(2,'0');
+   s.materials=[
+     {label:'응용 · '+w+'주 '+names[w-1],url:'handout/w'+pad(w)+'.html'},
+     {label:'응용 · PC 짝 실습과 시범',url:'handout/class-w'+pad(w)+'.html#practice'},
+     {label:'응용 · '+['이음과 자세','공법 비교','시편 판독'][g]+' 보충지',url:'handout/m'+(g+1)+'-plus.html'},
+     {label:'응용 · 모듈 설명과 그림',url:paths[g]+'.html?w='+w+'#slides'},
+     {label:'응용 · 실습 파일 과제',url:paths[g]+'.html?w='+w+'#assignment'}
+   ];
+   for(const v of expand[n]||[])s.materials.push({label:'응용 · '+v+'주 '+names[v-1],url:'handout/w'+pad(v)+'.html'});
+ });
+ const q=new URLSearchParams(location.search);
+ if(q.has('bp-slide')||q.has('bp-sheet'))openSlides();
+})();
