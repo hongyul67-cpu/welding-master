@@ -128,8 +128,8 @@ var FIGS = (function () {
       s += box(200, 158, 22, 12, { fill: C.blue, c: C.blue, r: 2, w: 1 });
       s += path('M210,190 V214 H66 V146', { c: C.blue, w: 4 });
       s += F.route([[190, 214], [90, 214], [66, 214], [66, 164]], { c: C.blue, w: 2, flow: 1, head: 10 });
-      s += t(136, 232, '접지 케이블', { a: 'm', size: 14, c: C.blue, b: 1, ans: 1 });
-      s += callout(222, 164, 250, 216, '접지 클램프', { size: 14 });
+      s += t(136, 232, '모재 케이블', { a: 'm', size: 14, c: C.blue, b: 1, ans: 1 });
+      s += callout(222, 164, 250, 216, '모재 클램프', { size: 14 });
       s += arrow(300, 124, 300, 160, { c: C.orange, w: 2, head: 9 });
       return F.svg(480, 250, s);
     } },
@@ -143,10 +143,10 @@ var FIGS = (function () {
       s += F.g(box(0, -3, 50, 6, { fill: COAT, c: METAL_E, r: 2, w: 1 }), { x: 108, y: 50, r: 0 });
       s += path('M20,51 H6', { c: C.red, w: 4 });
       s += t(84, 88, '홀더', { a: 'm', b: 1 }) + t(84, 108, '봉을 물고 전류를 보냄', { a: 'm', size: 13, c: C.sub });
-      /* 접지 클램프 */
+      /* 모재 클램프 */
       s += path('M214,36 L270,52 M214,66 L270,52', { w: 5, c: C.ink });
       s += F.circle(270, 52, 5, { fill: C.grayM }) + path('M270,52 H292', { c: C.blue, w: 4 });
-      s += t(248, 88, '접지 클램프', { a: 'm', b: 1 }) + t(248, 108, '모재에 물린다', { a: 'm', size: 13, c: C.sub });
+      s += t(248, 88, '모재 클램프', { a: 'm', b: 1 }) + t(248, 108, '모재에 물린다', { a: 'm', size: 13, c: C.sub });
       /* 핸드 실드 */
       s += path('M372,28 Q420,22 440,50 Q444,80 408,90 L396,112 L384,112 L386,90 Q350,80 354,50 Q356,32 372,28 Z',
         { fill: '#374151', c: C.ink, w: 1.4 });
@@ -165,7 +165,7 @@ var FIGS = (function () {
     } },
 
   polarity: { cards: ['극성 — 정극성과 역극성'],
-    cap: '직류 극성 — (+) 쪽에 열이 약 70% 난다. 모재가 (+)면 용입이 깊고, 봉이 (+)면 얕다',
+    cap: '직류 극성 — 용접봉의 부호를 비교하세요. 용입 깊이를 비교하는 그림은 아닙니다.',
     draw: function () {
       var s = hdr(120, 26, '직류 정극성 (DCSP)', C.blue) + hdr(360, 26, '직류 역극성 (DCRP)', C.purple) + divider(240, 14, 280);
       function side(cx, rodPlus) {
@@ -173,8 +173,8 @@ var FIGS = (function () {
         o += box(cx - 12, 44, 24, 84, { fill: COAT, c: METAL_E, r: 2, w: 1.4 }) + box(cx - 5, 44, 10, 92, { fill: ROD, c: ROD, r: 1, w: 1 });
         o += spark(cx + 2, 138, 0.8);
         o += plate(cx - 96, 160, 192, 60);
-        if (rodPlus) o += path('M' + (cx - 40) + ',160 Q' + cx + ',186 ' + (cx + 40) + ',160 Z', { fill: MELT, c: MELT_E, w: 1.6 });
-        else o += path('M' + (cx - 26) + ',160 Q' + cx + ',216 ' + (cx + 26) + ',160 Z', { fill: MELT, c: MELT_E, w: 1.6 });
+        o += path('M' + (cx - 40) + ',160 Q' + cx + ',186 ' + (cx + 40) + ',160 Z', { fill: MELT, c: MELT_E, w: 1.6 });
+
         o += F.circle(cx - 44, 70, 15, { fill: rodPlus ? C.redL : C.blueL, c: rodPlus ? C.red : C.blue, label: rodPlus ? '+' : '−', size: 20, lc: rodPlus ? C.red : C.blue });
         o += t(cx - 44, 98, '용접봉', { a: 'm', size: 13, c: C.sub });
         o += F.circle(cx + 70, 190, 15, { fill: rodPlus ? C.blueL : C.redL, c: rodPlus ? C.blue : C.red, label: rodPlus ? '−' : '+', size: 20, lc: rodPlus ? C.blue : C.red });
@@ -182,8 +182,8 @@ var FIGS = (function () {
         return o;
       }
       s += side(120, false) + side(360, true);
-      s += t(120, 240, '열이 모재에 → 용입 깊다', { a: 'm', size: 14, b: 1, ans: 1 }) + t(120, 262, '두꺼운 판', { a: 'm', size: 14, c: C.blue, b: 1, ans: 1 });
-      s += t(360, 240, '열이 봉에 → 용입 얕다', { a: 'm', size: 14, b: 1 }) + t(360, 262, '얇은 판', { a: 'm', size: 14, c: C.purple, b: 1 });
+      s += t(120, 240, '용접봉 (−) · 모재 (+)', { a: 'm', size: 14, b: 1, ans: 1 }) + t(120, 262, '전극 음극 · DCEN', { a: 'm', size: 14, c: C.blue, b: 1, ans: 1 });
+      s += t(360, 240, '용접봉 (+) · 모재 (−)', { a: 'm', size: 14, b: 1 }) + t(360, 262, '전극 양극 · DCEP', { a: 'm', size: 14, c: C.purple, b: 1 });
       return F.svg(480, 284, s);
     } },
 
@@ -201,7 +201,7 @@ var FIGS = (function () {
       /* 해독 */
       var x = [94, 240, 386], big = ['E', '43', '16'],
         m1 = ['피복 아크', '용착 금속의', '피복제의'], m2 = ['용접봉', '최소 인장 강도', '계통'], ansM = [0, 1, 0],
-        m3 = ['', '43 kgf/mm²', '16 = 저수소계'], cl = [C.ink, C.blue, C.orange];
+        m3 = ['', '인장 강도 등급', '16 = 저수소계'], cl = [C.ink, C.blue, C.orange];
       for (var i = 0; i < 3; i++) {
         s += box(x[i] - 62, 128, 124, 50, { fill: i === 0 ? C.grayL : (i === 1 ? C.blueL : C.orangeL), c: cl[i] });
         s += t(x[i], 153, big[i], { a: 'm', size: 26, b: 1, c: cl[i], halo: false });
@@ -283,7 +283,7 @@ var FIGS = (function () {
       s += plate(332, 176, 128, 22) + rod(396, 18) + path('M396,152 Q394,166 396,176', { c: '#f59e0b', w: 3 });
       s += arrow(384, 142, 350, 142, { c: C.green, w: 2, head: 10 }) + t(334, 64, '봉 끝을 쏠림', { size: 13, c: C.green, b: 1 }) +
         t(334, 82, '반대쪽으로', { size: 13, c: C.green, b: 1 });   /* 기울인 봉 윗끝(x≈415~435)을 피해 왼쪽 정렬 */
-      s += t(396, 214, '교류 · 짧은 아크', { a: 'm', size: 13, c: C.sub, ans: 1 }) + t(396, 232, '접지점은 멀리', { a: 'm', size: 13, c: C.sub });
+      s += t(396, 214, '교류 · 짧은 아크', { a: 'm', size: 13, c: C.sub, ans: 1 }) + t(396, 232, '허용 조건 확인', { a: 'm', size: 13, c: C.sub });
       return F.svg(480, 248, s);
     } },
 
@@ -334,7 +334,7 @@ var FIGS = (function () {
 
   /* ═══════════ 3단원 가스용접 ═══════════ */
   cylinders: { cards: ['산소와 아세틸렌'],
-    cap: '산소는 녹색 용기·녹색 호스, 아세틸렌은 노란 용기·빨간 호스',
+    cap: '그림 예시 — 산소는 녹색 용기·녹색 호스, 아세틸렌은 노란 용기·빨간 호스',
     draw: function () {
       var s = '';
       function cyl(x, fill, edge, name, tc) {
@@ -347,7 +347,7 @@ var FIGS = (function () {
       s += box(206, 156, 70, 36, { fill: ROD, c: C.ink, r: 6, label: '토치', size: 15, lc: '#fff' });
       s += t(158, 96, '녹색 호스', { a: 'm', size: 14, b: 1, c: '#15803d' }) + t(322, 96, '빨간 호스', { a: 'm', size: 14, b: 1, c: C.red });
       s += t(75, 242, '녹색 용기', { a: 'm', size: 14, b: 1 }) + t(405, 242, '노란 용기', { a: 'm', size: 14, b: 1 });
-      s += t(75, 262, '150 kgf/cm²', { a: 'm', size: 13 }) + t(405, 262, '15.5 kgf/cm²', { a: 'm', size: 13 });
+      s += t(240, 262, '그림 범례 · 실제 가스명과 표시 확인', { a: 'm', size: 13, b: 1 });
       s += t(75, 282, '조연성', { a: 'm', size: 13, b: 1, c: C.green, ans: 1 }) + t(405, 282, '가연성', { a: 'm', size: 13, b: 1, c: C.red, ans: 1 });
       s += t(75, 302, '공기보다 무겁다', { a: 'm', size: 13, c: C.sub }) + t(405, 302, '공기보다 가볍다', { a: 'm', size: 13, c: C.sub });
       return F.svg(480, 318, s);
@@ -359,19 +359,21 @@ var FIGS = (function () {
       var s = '';
       function gauge(x, y, v, c) {
         return F.circle(x, y, 22, { fill: C.paper, c: C.ink, w: 1.6 }) + line(x, y, x + 12, y - 12, { c: c, w: 2.2 }) + dot(x, y, 3) +
-          t(x, y + 36, v, { a: 'm', size: 13, b: 1, c: c, ans: v === '0.2~0.5' });
+          t(x, y + 36, v, { a: 'm', size: 13, b: 1, c: c, ans: false });
       }
       /* 산소 줄 */
       s += box(16, 36, 46, 76, { fill: '#16a34a', c: '#14532d', r: 18, w: 1.4 }) + t(39, 124, '산소', { a: 'm', size: 13, b: 1, c: '#15803d' });
-      s += gauge(106, 60, '2~5', '#15803d');
-      s += path('M62,60 H84 M128,60 H300', { c: '#16a34a', w: 5 });
+      s += gauge(106, 60, '조정기', '#15803d');
+      s += path('M62,60 H84 M128,60 H168 M206,60 H300', { c: '#16a34a', w: 5 });
+      s += box(168, 44, 38, 32, { fill: C.orangeL, c: C.orange, r: 5, w: 1.6 });
+      s += t(187, 101, '안전기', { a: 'm', size: 14, b: 1, c: C.orange });
       /* 아세틸렌 줄 */
       s += box(16, 158, 46, 76, { fill: '#facc15', c: '#a16207', r: 18, w: 1.4 }) + t(39, 246, '아세틸렌', { a: 'm', size: 13, b: 1, c: '#a16207' });
-      s += gauge(106, 182, '0.2~0.5', C.red);
+      s += gauge(106, 182, '조정기', C.red);
       s += path('M62,182 H84 M128,182 H168 M206,182 H300', { c: C.red, w: 5 });
       s += box(168, 166, 38, 32, { fill: C.orangeL, c: C.orange, r: 5, w: 1.6 });
       s += t(187, 226, '안전기', { a: 'm', size: 14, b: 1, c: C.orange });
-      s += t(106, 18, '압력 조정기', { a: 'm', size: 14, b: 1 }) + t(106, 250, '(kgf/cm²)', { a: 'm', size: 12.5, c: C.sub });
+      s += t(106, 18, '압력 조정기', { a: 'm', size: 14, b: 1 }) + t(106, 250, '개념도', { a: 'm', size: 12.5, c: C.sub });
       s += t(236, 44, '호스', { a: 'm', size: 14, b: 1 });
       /* 토치 */
       s += path('M300,60 Q320,60 322,110 M300,182 Q320,182 322,134', { c: C.ink, w: 3 });
@@ -385,7 +387,7 @@ var FIGS = (function () {
     } },
 
   flameparts: { cards: ['불꽃의 구성'],
-    cap: '불꽃의 구성 — 백심 · 속불꽃 · 겉불꽃. 용접은 백심 끝 2~3㎜ 앞(속불꽃)에서 한다',
+    cap: '불꽃의 구성 — 백심 · 속불꽃 · 겉불꽃. 표시한 길이는 속불꽃 위치의 예시',
     draw: function () {
       var s = '';
       s += box(14, 102, 60, 24, { fill: ROD, c: C.ink, r: 4, w: 1.2 }) + poly([[74, 106], [104, 110], [104, 118], [74, 122]], { close: 1, fill: '#b45309', c: '#78350f', w: 1.2 });
@@ -432,7 +434,7 @@ var FIGS = (function () {
 
   /* ═══════════ 4단원 용접 안전 ═══════════ */
   antishock: { cards: ['감전 재해'],
-    cap: '전격 방지 장치 — 용접을 쉬는 동안 홀더 쪽 전압을 20~30V 이하로 낮춰 감전을 막는다',
+    cap: '교류 아크 용접기 — 쉬는 동안 무부하 전압을 낮춰 감전 위험을 줄인다',
     draw: function () {
       var s = '';
       var X0 = 70, W = 390, Y0 = 200, k = 1.9; /* 전압 → 높이 */
@@ -445,13 +447,13 @@ var FIGS = (function () {
       /* 장치 없음 — 무부하 70~80V */
       var hi = Y0 - 75 * k, lo = Y0 - 25 * k, arc = Y0 - 35 * k;
       s += poly([[X0, hi], [X0 + 130, hi], [X0 + 130, arc], [X0 + 260, arc], [X0 + 260, hi], [X0 + W, hi]], { c: C.red, w: 2.2, dash: '7 5' });
-      s += t(X0 + 6, hi - 14, '장치 없음 — 무부하 전압 70~80V 그대로', { size: 13, c: C.red, b: 1 });
+      s += t(X0 + 6, hi - 14, '장치 없음 — 무부하 전압 유지', { size: 13, c: C.red, b: 1 });
       /* 장치 있음 */
       s += poly([[X0, lo], [X0 + 130, lo], [X0 + 130, arc], [X0 + 260, arc], [X0 + 260, lo], [X0 + W, lo]], { c: C.green, w: 3 });
-      s += t(X0 + 325, lo + 20, '20~30V 이하', { a: 'm', size: 14, b: 1, c: C.green, ans: 1 });
-      s += t(X0 + 65, lo + 20, '20~30V 이하', { a: 'm', size: 14, b: 1, c: C.green, ans: 1 });
+      s += t(X0 + 325, lo + 20, '전압 저감', { a: 'm', size: 14, b: 1, c: C.green, ans: 1 });
+      s += t(X0 + 65, lo + 20, '전압 저감', { a: 'm', size: 14, b: 1, c: C.green, ans: 1 });
       s += t(X0 + 195, arc - 14, '아크 전압', { a: 'm', size: 13, c: C.sub });
-      s += t(240, 244, '쉬는 사이 홀더를 만져도 감전되지 않게', { a: 'm', size: 14, b: 1, c: C.green });
+      s += t(240, 244, '전압을 낮춰도 충전부 접촉 금지', { a: 'm', size: 14, b: 1, c: C.green });
       return F.svg(480, 262, s);
     } },
 
@@ -459,7 +461,7 @@ var FIGS = (function () {
     cap: '차광 유리 번호 — 번호가 클수록 진하고 빛을 많이 막는다',
     draw: function () {
       var s = '';
-      var rows = [['납땜', '2~4', '#a7c4b5'], ['가스 용접', '4~6', '#5b8a74'], ['피복 아크 용접', '10~12', '#12372a']];
+      var rows = [['낮은 번호', '밝음', '#a7c4b5'], ['중간 번호', '중간', '#5b8a74'], ['높은 번호', '어두움', '#12372a']];
       for (var i = 0; i < 3; i++) {
         var y = 40 + i * 62;
         s += t(24, y + 20, rows[i][0], { size: 16, b: 1 });
