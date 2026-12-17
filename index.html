@@ -917,6 +917,10 @@ function gameFinish(v, title, correct, total, sec, wrongList){
       $('#rankBox').innerHTML = Rank.resultBox(res);
     }
   }catch(e){ console.warn('Rank', e); }
+  const again=el('<button type="button" id="playAgain" class="btn btn-primary">같은 게임 다시 하기</button>');
+  const replay={'불꽃 조절':gameFlame,'자세 맞히기':gamePos,'회로 잇기':gameCircuit,'용접봉 해독':gameRod};
+  again.onclick=()=>{ v.innerHTML=''; replay[title](v); };
+  v.appendChild(again);
   v.appendChild(gameBackBtn(v));
 }
 
@@ -1033,12 +1037,12 @@ function gamePos(v){
 /* ── 게임 3 · 회로 잇기 ── */
 function gameCircuit(v){
   const t0 = Date.now();
-  let idx = 0, miss = 0, wrong = [];
+  let idx = 0, miss = 0, wrong = [], tried = false;
   v.innerHTML='';
   const card = el(`<div class="card">
     <h3>⚡ 아크 용접 회로 잇기</h3>
     <div class="muted">용접기에서 홀더 쪽으로 연결을 따라 눌러 회로를 완성하세요.
-      마지막에는 다시 용접기로 돌아옵니다.</div>
+      각 자리를 처음에 맞히면 1점입니다. 마지막에는 다시 용접기로 돌아옵니다.</div>
     <div class="slot" id="slot"><span class="muted">여기에 차례로 놓입니다</span></div>
     <div class="seq" id="pool"></div>
     <div id="cex"></div>
@@ -1054,6 +1058,8 @@ function gameCircuit(v){
       if(c.classList.contains('used')) return;
       const want = CIRCUIT[idx];
       if(name === want){
+        tried = false;
+        card.querySelector('#cex').textContent='';
         c.classList.add('used'); c.disabled = true;
         if(idx===0) slot.innerHTML='';
         slot.appendChild(el(`<span class="chip">${idx+1}. ${esc(name)}</span>`));
@@ -1064,11 +1070,16 @@ function gameCircuit(v){
           const sec = Math.round((Date.now()-t0)/1000);
           const total = CIRCUIT.length;
           const correct = Math.max(0, total - miss);
-          setTimeout(()=>gameFinish(v,'회로 잇기',correct,total,sec,wrong), 500);
+          const explain=card.querySelector('#cex');
+          explain.innerHTML='<div class="explain">용접기에서 홀더 케이블과 홀더를 따라 용접봉으로 이어지고, 아크를 거쳐 모재와 모재 케이블을 지나 용접기로 돌아오면 회로가 닫힙니다.</div><button id="circuitGrade" class="btn btn-primary">결과 보기</button>';
+          explain.querySelector('button').onclick=()=>gameFinish(v,'회로 잇기',correct,total,sec,wrong);
         }
       } else {
-        miss++;
-        wrong.push(`${idx+1}번째에 「${name}」 고름`);
+        if(!tried){
+          tried=true;miss++;
+          wrong.push(`${idx+1}번째 · ${name} 선택 → ${want}`);
+        }
+        card.querySelector('#cex').textContent='이 자리의 점수는 한 번만 계산합니다. 앞에서 고른 부품과 바로 이어지는 부분을 찾아보세요.';
         c.classList.add('bad');
         setTimeout(()=>c.classList.remove('bad'), 500);
         try{ if(window.FX) FX.no(c); }catch(e){ console.warn('FX',e); }
